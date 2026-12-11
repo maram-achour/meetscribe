@@ -7,17 +7,15 @@ structuré** (décisions, actions, questions) exportable en **PDF** ou **Word**.
 
 Tout tourne **en local, hors ligne** : aucun enregistrement ne quitte le poste.
 
-Mini-projet *Traitement et codage audio*.
+## Techniques de traitement audio
 
-## Les thèmes du cours utilisés
-
-| Thème | Rôle dans MeetScribe | Outil | Fichier |
+| Technique | Rôle dans MeetScribe | Outil | Fichier |
 |---|---|---|---|
-| **8. Débruitage** | passe-haut 80 Hz (ronflement) + soustraction spectrale ; le profil de bruit est appris sur les silences trouvés par le VAD ; SNR mesuré avant/après | scipy + noisereduce | `backend/meetscribe/denoise.py` |
-| **12. Détection d'activité vocale** | découpage parole / silence, longs silences, blocs envoyés à Whisper (pas de texte « halluciné » sur les silences) | Silero VAD | `backend/meetscribe/vad.py` |
-| **14. Identification du locuteur** | empreinte vocale 192 dim. par fenêtre de 1,5 s ; enrôlement des participants ; diarisation guidée par les voix enrôlées, regroupement hiérarchique pour les inconnus | SpeechBrain ECAPA-TDNN | `backend/meetscribe/speakers.py` |
-| **2. Transcription** | mots horodatés, recalés sur la chronologie et attribués au locuteur | faster-whisper (`small`, int8) | `backend/meetscribe/transcribe.py` |
-| **13. Émotions** *(option)* | indice d'animation par intervention : F0 (autocorrélation), énergie, débit, comparés à la voix habituelle du locuteur | numpy | `backend/meetscribe/prosody.py` |
+| **Débruitage** | passe-haut 80 Hz (ronflement) + soustraction spectrale ; le profil de bruit est appris sur les silences trouvés par le VAD ; SNR mesuré avant/après | scipy + noisereduce | `backend/meetscribe/denoise.py` |
+| **Détection d'activité vocale** | découpage parole / silence, longs silences, blocs envoyés à Whisper (pas de texte « halluciné » sur les silences) | Silero VAD | `backend/meetscribe/vad.py` |
+| **Identification du locuteur** | empreinte vocale 192 dim. par fenêtre de 1,5 s ; enrôlement des participants ; diarisation guidée par les voix enrôlées, regroupement hiérarchique pour les inconnus | SpeechBrain ECAPA-TDNN | `backend/meetscribe/speakers.py` |
+| **Transcription** | mots horodatés, recalés sur la chronologie et attribués au locuteur | faster-whisper (`small`, int8) | `backend/meetscribe/transcribe.py` |
+| **Émotions** *(option)* | indice d'animation par intervention : F0 (autocorrélation), énergie, débit, comparés à la voix habituelle du locuteur | numpy | `backend/meetscribe/prosody.py` |
 
 Le reste : `analytics.py` (temps de parole, interruptions, décisions/actions par règles),
 `export.py` (PDF/Word), `pipeline.py` (enchaînement), `api.py` (FastAPI), `frontend/` (React).
@@ -78,9 +76,9 @@ Variables d'environnement utiles : `MEETSCRIBE_WHISPER=medium` (plus précis, pl
 cd frontend && npm run dev      # http://localhost:5173, l'API est relayée vers le port 8030
 ```
 
-## Démo devant le professeur
+## Scénario de démonstration
 
-1. **Participants** → chaque membre du groupe saisit son nom et lit le texte affiché (~15 s).
+1. **Participants** → chaque participant saisit son nom et lit le texte affiché (~15 s).
    Vérifier avec **« Qui parle ? »** : chacun dit une phrase, son nom doit s'afficher.
 2. **Nouvelle réunion** → **Démarrer l'enregistrement**, ordinateur au centre de la table.
    Tenir une vraie réunion de 2-3 minutes : se répartir des tâches (« je vais… avant vendredi »),
