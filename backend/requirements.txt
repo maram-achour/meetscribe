@@ -1,0 +1,20 @@
+# MeetScribe — backend (Python 3.12, Windows 11, CPU)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchaudio
+faster-whisper>=1.1
+silero-vad>=5.1
+speechbrain>=1.0
+noisereduce>=3.0
+numpy
+scipy
+scikit-learn
+soundfile
+fastapi
+uvicorn
+python-multipart
+reportlab
+python-docx
+# tests
+pytest
+httpx
